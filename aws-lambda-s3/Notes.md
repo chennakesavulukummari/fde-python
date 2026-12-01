@@ -376,3 +376,87 @@ REPORT RequestId: 5a8748f9-f0d7-41b7-8e23-b59bc1d41c7f	Duration: 256.28 ms	Bille
 Request ID: 5a8748f9-f0d7-41b7-8e23-b59bc1d41c7f
 
 
+## 20261201
+
+# Python topics covered so far
+
+Variables	bucket_name, file_size	Covered
+Data types	Strings, integers, dictionaries	Covered
+Conditional statements	if, validation	Covered
+Loops	for record in records	Covered
+Functions	def lambda_handler()	Covered
+Parameters & arguments	event, context, record	Covered
+Return statements	Returning file details and results	Covered
+Default arguments	Function parameters with defaults	Covered
+Dictionaries	S3 event JSON processing	Covered
+Lists	Processing multiple records	Covered
+String formatting	f-strings in notifications	Covered
+Modules & imports	import json, import os	Introduced
+External libraries	boto3	Introduced
+Environment variables	os.environ	Introduced
+JSON processing	json.dumps()	Introduced
+
+Project: AWS Automated S3 File Processing & Reporting System
+
+Objective: Build a Python application that automatically detects files uploaded to Amazon S3, validates file details, processes multiple records, handles exceptions, and generates processing reports.
+
+Execution workflow:
+1. User uploads a CSV file to S3.
+2. S3 triggers a Python Lambda function.
+3. Lambda receives the S3 event as a dictionary.
+4. Python extracts bucket name, file name and file size.
+5. Boto3 downloads the CSV file content.
+6. Python validates and processes records.
+7. Exception handling captures invalid records.
+8. Logging records processing information.
+9. Lambda uploads success and failure reports to S3.
+10. CloudWatch stores execution logs.
+
+aws-s3-python-project/
+│
+├── src/
+│   ├── lambda_function.py
+│   ├── s3_operations.py
+│   ├── file_validator.py
+│   ├── record_processor.py
+│   ├── exception_handler.py
+│   └── logger_config.py
+│
+├── sample-data/
+│   ├── employees.csv
+│   └── transactions.csv
+│
+├── requirements.txt
+└── README.md
+
+# Todays topics:
+Python Exception Handling, Modules & Logging
+
+
+# Imagine your lambda function receives an s3 event, but the file information is missing or incomplete. 
+
+How would you handle this situation using exception handling in Python?
+
+file_size = 100 
+
+print(file_size / 0 )
+
+To handle the situation where the file information is missing or incomplete, you can use a try-except block in Python to catch exceptions that may arise during the execution of your code. In this case, dividing by zero will raise a `ZeroDivisionError`, which you can catch and handle gracefully.
+
+>>> file_size = 100
+>>> print(file_size / 0 )
+Traceback (most recent call last):
+  File "<python-input-2>", line 1, in <module>
+    print(file_size / 0 )
+          ~~~~~~~~~~^~~
+ZeroDivisionError: division by zero
+
+# Exception handling
+
+try : Execute code that might fail
+except : Handle any other exception
+else : Execute code if no exceptions occur
+finally : Execute code regardless of exceptions
+
+# Raising exceptions
+
